@@ -39,7 +39,7 @@ After working through this repository you will be able to:
 | **Schedule** | 8 weeks: Sprint 0 (1 wk) + Sprints 1–3 (2 wks each) + Sprint 4 (1 wk). [Gantt chart](project-management/gantt-chart.md) |
 | **Decisions** | 10 sample discussions ([D-01 – D-10](docs/project-discussions.md)) · 10 ADRs ([technical decisions](docs/technical-decisions.md)) |
 | **Code status** | Reference MVP = end of **Sprint 2**. Sprints 3–4 are left for students |
-| **Project board** | *Add your GitHub Project link here after creating it (see [publishing checklist](docs/publishing-checklist.md)).* |
+| **Project board** | [RideEasy Board](https://github.com/users/NirajBhattarai/projects/3): sample sprint board with real issues, milestones, labels and custom fields |
 
 ### Reference implementation status
 
