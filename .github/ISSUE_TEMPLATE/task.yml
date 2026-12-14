@@ -1,0 +1,95 @@
+name: Development task
+description: A concrete piece of technical work (one person, usually less than a day).
+title: "[TASK] "
+labels: ["type:task"]
+body:
+  - type: input
+    id: task-id
+    attributes:
+      label: Task ID
+      placeholder: T-15.1
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Parent user story
+      description: Link the story issue, e.g. "#<issue number> (US-15)".
+      placeholder: "#   (US-15)"
+    validations:
+      required: true
+  - type: dropdown
+    id: epic
+    attributes:
+      label: Related epic
+      options:
+        - "EPIC-01: Project Setup and Architecture"
+        - "EPIC-02: User Authentication and Authorization"
+        - "EPIC-03: Bike Management"
+        - "EPIC-04: Bike Search and Availability"
+        - "EPIC-05: Reservation Management"
+        - "EPIC-06: Rental Management"
+        - "EPIC-07: Payment Management"
+        - "EPIC-08: Customer Dashboard"
+        - "EPIC-09: Admin Dashboard"
+        - "EPIC-10: Testing and Deployment"
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Also add the matching area:* label after creating the issue.
+      options: ["frontend", "backend", "database", "devops", "documentation"]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs to be done?
+      placeholder: Add GET /api/bikes/available?start&end that returns bikes with status 'available' and no overlapping reserved/active reservation.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Done when
+      placeholder: |
+        - [ ] Endpoint returns 200 with bikes and estimatedPrice
+        - [ ] Returns 400 when start/end missing or invalid
+        - [ ] Integration tests cover overlap and back-to-back cases
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - "Critical"
+        - "High"
+        - "Medium"
+        - "Low"
+  - type: dropdown
+    id: points
+    attributes:
+      label: Story points
+      options: ["1", "2", "3", "5", "8"]
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      placeholder: "Blocked by #<issue> (T-02.1 schema)"
+  - type: dropdown
+    id: sprint
+    attributes:
+      label: Target sprint
+      description: Informational. After creating the issue, set the real Milestone in the right-hand sidebar (issue forms cannot set milestones).
+      options:
+        - "Sprint 0 - Kickoff and planning"
+        - "Sprint 1 - Authentication and bike management"
+        - "Sprint 2 - Search, availability and reservations"
+        - "Sprint 3 - Rentals, payments and admin dashboard"
+        - "Sprint 4 - Testing, integration and release"
+        - "Not planned yet"
+  - type: markdown
+    attributes:
+      value: |
+        **After you submit:** set the *Assignee*, *Milestone* and extra *Labels* (priority, area) in the sidebar, and add the issue to the GitHub Project. See `docs/github-issues-guide.md`.

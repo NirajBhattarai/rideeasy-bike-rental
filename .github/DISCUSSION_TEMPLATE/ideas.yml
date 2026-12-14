@@ -1,0 +1,19 @@
+# Form for the built-in "Ideas" category.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who benefits and how?
+    validations:
+      required: true
+  - type: textarea
+    id: effort
+    attributes:
+      label: Rough effort / open questions

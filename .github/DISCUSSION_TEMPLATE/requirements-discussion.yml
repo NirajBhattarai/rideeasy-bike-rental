@@ -1,0 +1,38 @@
+# Form for the "Requirements Discussion" category. The file name must match the category slug.
+title: "[Requirements] "
+labels: ["type:documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: Use this when the team must agree on *what* the system should do. Decisions end up in docs/project-discussions.md and in issues.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Which feature or user story is this about?
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / open question
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options considered (with pros and cons)
+      value: |
+        **Option A:**
+        - Pros:
+        - Cons:
+
+        **Option B:**
+        - Pros:
+        - Cons:
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Your recommendation

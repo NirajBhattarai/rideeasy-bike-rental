@@ -1,0 +1,71 @@
+name: Bug report
+description: Something does not work as expected.
+title: "[BUG] "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      placeholder: Two customers could reserve E-Glide 500 for the same afternoon.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Log in as customer@rideeasy.local
+        2. Reserve bike 6 for tomorrow 14:00-16:00
+        3. Log in as a second customer and reserve bike 6 for 15:00-17:00
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      placeholder: The second reservation is rejected with 409 "Bike is already reserved for part of this time".
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour (include error messages / screenshots)
+    validations:
+      required: true
+  - type: dropdown
+    id: epic
+    attributes:
+      label: Related epic
+      options:
+        - "EPIC-01: Project Setup and Architecture"
+        - "EPIC-02: User Authentication and Authorization"
+        - "EPIC-03: Bike Management"
+        - "EPIC-04: Bike Search and Availability"
+        - "EPIC-05: Reservation Management"
+        - "EPIC-06: Rental Management"
+        - "EPIC-07: Payment Management"
+        - "EPIC-08: Customer Dashboard"
+        - "EPIC-09: Admin Dashboard"
+        - "EPIC-10: Testing and Deployment"
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Severity / priority
+      description: "Critical = data loss, security, or app unusable. High = main flow broken. Medium = workaround exists. Low = cosmetic."
+      options:
+        - "Critical"
+        - "High"
+        - "Medium"
+        - "Low"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "main @ abc1234, Chrome 131, Node 22, PostgreSQL 16"
+  - type: markdown
+    attributes:
+      value: |
+        **After you submit:** set the *Assignee*, *Milestone* and extra *Labels* (priority, area) in the sidebar, and add the issue to the GitHub Project. See `docs/github-issues-guide.md`.

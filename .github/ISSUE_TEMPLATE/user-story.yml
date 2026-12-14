@@ -1,0 +1,112 @@
+name: User story
+description: A small piece of user-visible value that fits in one sprint.
+title: "[STORY] "
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the story from the user's point of view. Use the IDs from `docs/user-stories.md` (US-01 … US-31).
+  - type: input
+    id: story-id
+    attributes:
+      label: Story ID
+      placeholder: US-15
+    validations:
+      required: true
+  - type: dropdown
+    id: epic
+    attributes:
+      label: Related epic
+      options:
+        - "EPIC-01: Project Setup and Architecture"
+        - "EPIC-02: User Authentication and Authorization"
+        - "EPIC-03: Bike Management"
+        - "EPIC-04: Bike Search and Availability"
+        - "EPIC-05: Reservation Management"
+        - "EPIC-06: Rental Management"
+        - "EPIC-07: Payment Management"
+        - "EPIC-08: Customer Dashboard"
+        - "EPIC-09: Admin Dashboard"
+        - "EPIC-10: Testing and Deployment"
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      value: |
+        As a ...
+        I want ...
+        So that ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable statements. Prefer Given / When / Then.
+      placeholder: |
+        - [ ] Given bike 1 is reserved 10:00-12:00, when I search 11:00-13:00, then bike 1 is not in the results.
+        - [ ] Given end is before start, when I search, then I get 400 with a clear error message.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - "Critical"
+        - "High"
+        - "Medium"
+        - "Low"
+    validations:
+      required: true
+  - type: dropdown
+    id: points
+    attributes:
+      label: Story points
+      description: Relative size (see project-management/estimation-guide.md).
+      options: ["1", "2", "3", "5", "8", "13"]
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      placeholder: "Blocked by #<issue> (US-12 List bikes)"
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: Break the story into tasks. Create bigger tasks as separate Task issues.
+      placeholder: |
+        - [ ] T-15.1 Backend: GET /api/bikes/available
+        - [ ] T-15.2 Tests: overlap edge cases
+        - [ ] T-15.3 Frontend: date-time search form
+  - type: dropdown
+    id: sprint
+    attributes:
+      label: Target sprint
+      description: Informational. After creating the issue, set the real Milestone in the right-hand sidebar (issue forms cannot set milestones).
+      options:
+        - "Sprint 0 - Kickoff and planning"
+        - "Sprint 1 - Authentication and bike management"
+        - "Sprint 2 - Search, availability and reservations"
+        - "Sprint 3 - Rentals, payments and admin dashboard"
+        - "Sprint 4 - Testing, integration and release"
+        - "Not planned yet"
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done
+      value: |
+        - [ ] All acceptance criteria pass
+        - [ ] Unit/integration tests added and CI is green
+        - [ ] Code reviewed and approved by at least one teammate
+        - [ ] Swagger / docs updated
+        - [ ] Merged into main through a pull request
+  - type: markdown
+    attributes:
+      value: |
+        **After you submit:** set the *Assignee*, *Milestone* and extra *Labels* (priority, area) in the sidebar, and add the issue to the GitHub Project. See `docs/github-issues-guide.md`.

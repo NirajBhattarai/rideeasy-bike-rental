@@ -1,0 +1,62 @@
+name: Feature request
+description: Suggest a new capability. Big or unclear ideas should start in Discussions → Ideas.
+title: "[FEATURE] "
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this solve, and for whom?
+      placeholder: Customers who return a bike late are not charged, so the shop loses revenue.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      placeholder: Charge the hourly rate for every started hour after end_time, capped at the daily rate.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: epic
+    attributes:
+      label: Related epic
+      options:
+        - "EPIC-01: Project Setup and Architecture"
+        - "EPIC-02: User Authentication and Authorization"
+        - "EPIC-03: Bike Management"
+        - "EPIC-04: Bike Search and Availability"
+        - "EPIC-05: Reservation Management"
+        - "EPIC-06: Rental Management"
+        - "EPIC-07: Payment Management"
+        - "EPIC-08: Customer Dashboard"
+        - "EPIC-09: Admin Dashboard"
+        - "EPIC-10: Testing and Deployment"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Draft acceptance criteria
+      placeholder: Given a rental ended 2 hours late, when it is completed, then a late fee of 2 x hourly rate is added.
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Suggested priority
+      options:
+        - "Critical"
+        - "High"
+        - "Medium"
+        - "Low"
+  - type: input
+    id: discussion
+    attributes:
+      label: Related discussion
+      placeholder: Link to the GitHub Discussion where this was agreed, if any.
+  - type: markdown
+    attributes:
+      value: |
+        **After you submit:** set the *Assignee*, *Milestone* and extra *Labels* (priority, area) in the sidebar, and add the issue to the GitHub Project. See `docs/github-issues-guide.md`.

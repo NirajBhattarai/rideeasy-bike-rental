@@ -1,0 +1,31 @@
+# Form for the "Technical Design" category. The file name must match the category slug.
+title: "[Design] "
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Which component, endpoint or table does this affect?
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Technical problem
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options considered (with pros and cons)
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommendation
+  - type: textarea
+    id: followup
+    attributes:
+      label: Follow-up work
+      description: Issues to create once a decision is made.

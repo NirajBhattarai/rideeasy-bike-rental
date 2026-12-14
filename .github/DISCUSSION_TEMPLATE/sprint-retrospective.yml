@@ -1,0 +1,27 @@
+# Form for the "Sprint Retrospective" category. The file name must match the category slug.
+title: "[Retro] Sprint "
+body:
+  - type: input
+    id: sprint
+    attributes:
+      label: Sprint
+      placeholder: Sprint 1 (weeks 2-3)
+    validations:
+      required: true
+  - type: textarea
+    id: well
+    attributes:
+      label: What went well?
+    validations:
+      required: true
+  - type: textarea
+    id: improve
+    attributes:
+      label: What did not go well?
+    validations:
+      required: true
+  - type: textarea
+    id: actions
+    attributes:
+      label: Action items (owner + due sprint)
+      placeholder: "- Keep PRs under 300 changed lines (owner: whole team, Sprint 2)"

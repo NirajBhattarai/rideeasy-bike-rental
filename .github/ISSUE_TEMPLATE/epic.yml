@@ -1,0 +1,90 @@
+name: Epic
+description: A large body of work that groups several user stories (e.g. "Reservation Management").
+title: "[EPIC] "
+labels: ["type:epic"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An **epic** is too big for one sprint. It is finished when all of its user stories are finished.
+        Use the IDs from `project-management/epic-breakdown.md` (EPIC-01 … EPIC-10).
+  - type: input
+    id: epic-id
+    attributes:
+      label: Epic ID
+      placeholder: EPIC-05
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is this epic about, in two or three sentences?
+      placeholder: Customers can reserve a bike for a future time window and cancel the reservation if plans change.
+    validations:
+      required: true
+  - type: textarea
+    id: business-value
+    attributes:
+      label: Business value
+      placeholder: Reservations guarantee customers a bike at peak times and let the shop plan its fleet.
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: Features
+      placeholder: |
+        - Create reservation
+        - Prevent double booking
+        - Cancel reservation
+  - type: textarea
+    id: stories
+    attributes:
+      label: User stories (task list)
+      description: Create each story as its own issue, then list them here as "- [ ] #<issue number>" (or add them as sub-issues).
+      placeholder: |
+        - [ ] #  US-17 Reserve a bike
+        - [ ] #  US-18 Prevent double booking
+        - [ ] #  US-19 Cancel a reservation
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      placeholder: Depends on EPIC-02 (login) and EPIC-04 (availability check).
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - "Critical"
+        - "High"
+        - "Medium"
+        - "Low"
+    validations:
+      required: true
+  - type: dropdown
+    id: sprint
+    attributes:
+      label: Target sprint
+      description: Informational. After creating the issue, set the real Milestone in the right-hand sidebar (issue forms cannot set milestones).
+      options:
+        - "Sprint 0 - Kickoff and planning"
+        - "Sprint 1 - Authentication and bike management"
+        - "Sprint 2 - Search, availability and reservations"
+        - "Sprint 3 - Rentals, payments and admin dashboard"
+        - "Sprint 4 - Testing, integration and release"
+        - "Not planned yet"
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done
+      value: |
+        - [ ] All linked user stories are closed
+        - [ ] Feature demonstrated in a sprint review
+        - [ ] API documentation (Swagger) updated
+        - [ ] No open bugs with priority:critical or priority:high for this epic
+  - type: markdown
+    attributes:
+      value: |
+        **After you submit:** set the *Assignee*, *Milestone* and extra *Labels* (priority, area) in the sidebar, and add the issue to the GitHub Project. See `docs/github-issues-guide.md`.
