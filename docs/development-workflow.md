@@ -24,7 +24,7 @@ The full worked example with every command, commit, review comment and the final
   - CI runs only *after* the damage is done; everyone who pulls gets the broken code.
   - There is no PR, so no link between the code and the issue that explains it.
   - Two people pushing to `main` at once constantly hit conflicts.
-- `main` is protected (see [Branch protection](#6-branch-protection-settings)): changes arrive only through approved PRs with green CI.
+- `main` is protected (see [Branch protection](#branch-protection-settings)): changes arrive only through approved PRs with green CI.
 
 ## 2. Branch naming
 
